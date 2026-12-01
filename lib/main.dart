@@ -86,6 +86,8 @@ class _HomePageState extends State<HomePage> {
 
   Timer? _clickTimer;
   Timer? _walkTimer;
+  Timer? _movementTimer;
+  bool _isMoving = false;
 
   bool showImage = false;
 
@@ -432,6 +434,40 @@ class _HomePageState extends State<HomePage> {
     }
 
     animateWalk();
+  }
+  // ============================================================
+// MOVIMIENTO CONTINUO
+// ============================================================
+
+  void startMoving(VoidCallback moveFunction) {
+    // Evitar varios temporizadores simultáneos.
+    _movementTimer?.cancel();
+
+    if (_battleBusy) return;
+
+    _isMoving = true;
+
+    // Primer movimiento inmediato.
+    moveFunction();
+
+    // Repetir mientras se mantenga presionado.
+    _movementTimer = Timer.periodic(
+      const Duration(milliseconds: 180),
+      (timer) {
+        if (!mounted || !_isMoving || _battleBusy) {
+          timer.cancel();
+          return;
+        }
+
+        moveFunction();
+      },
+    );
+  }
+
+  void stopMoving() {
+    _isMoving = false;
+    _movementTimer?.cancel();
+    _movementTimer = null;
   }
 
   // ============================================================
@@ -792,6 +828,8 @@ class _HomePageState extends State<HomePage> {
   void dispose() {
     _clickTimer?.cancel();
     _walkTimer?.cancel();
+    _movementTimer?.cancel();
+
     super.dispose();
   }
 
@@ -1050,7 +1088,9 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 MyButton(
                                   text: ' ◁ ',
-                                  function: moveLeft,
+                                  function: () {},
+                                  onPressed: () => startMoving(moveLeft),
+                                  onReleased: stopMoving,
                                 ),
                                 Container(
                                   height: 50,
@@ -1062,7 +1102,9 @@ class _HomePageState extends State<HomePage> {
                               children: [
                                 MyButton(
                                   text: ' △ ',
-                                  function: moveUp,
+                                  function: () {},
+                                  onPressed: () => startMoving(moveUp),
+                                  onReleased: stopMoving,
                                 ),
                                 Container(
                                   height: 50,
@@ -1070,7 +1112,9 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 MyButton(
                                   text: ' ▽ ',
-                                  function: moveDown,
+                                  function: () {},
+                                  onPressed: () => startMoving(moveDown),
+                                  onReleased: stopMoving,
                                 ),
                               ],
                             ),
@@ -1082,7 +1126,9 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 MyButton(
                                   text: ' ▷ ',
-                                  function: moveRight,
+                                  function: () {},
+                                  onPressed: () => startMoving(moveRight),
+                                  onReleased: stopMoving,
                                 ),
                                 Container(
                                   height: 50,
