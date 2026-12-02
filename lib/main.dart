@@ -891,6 +891,20 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
 
+                  // =================================================
+                  // CAPA DE PROFUNDIDAD: LITTLEROOT2
+                  // =================================================
+
+                  if (currentLocation == 'littleroot')
+                    Container(
+                      alignment: Alignment(mapX, mapY),
+                      child: Image.asset(
+                        'lib/pokemom_image/Littleroot2.png',
+                        width: MediaQuery.of(context).size.width * 0.85,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+
                   // AROW EN BATTLEGROUND
 
                   if (currentLocation == 'battleground')
